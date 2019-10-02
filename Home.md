@@ -47,10 +47,10 @@ Como se puede observar, la curva característica del sensor es exponencial, cuya
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/tabla%20y%20grafica%20con%20especificaciones%20del%20infrarrojo%20GP2D12.png)
 
-El valor máximo de voltaje que se obtendrá de este sensor es de 2.25V y para poder representarlo se usará la máxima resolución del ADC, es decir, que se necesitaran 12 bits para enviar la data obtenida. 
+El valor máximo de voltaje que se obtendrá de este sensor en la medida mínima de 10cm es de 2.25V y para poder representarlo se usará la máxima resolución del ADC, es decir, que se necesitaran 12 bits para enviar la data obtenida. 
 
 ## PROTOCOLO DE COMUNICACIÓN 
 Para el protocolo de comunicación usaremos el siguiente entramado:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/entramado.PNG)
 
-El envío de la data sera por medio de bluetooth, cuyo ancho de banda sera de 500kbps
+El envío de la data sera por medio de bluetooth, cuyo ancho de banda sera de 500kbps.
