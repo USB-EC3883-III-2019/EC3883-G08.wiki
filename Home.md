@@ -1,5 +1,7 @@
 # SOLINDAR: ANTEPROYECTO
 
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/motor%20a%20pasos%20con%20sensores.PNG)
+
 ## Requerimientos Técnicos:
 * El proyecto consistirá en la fabricación de un SONAR LIDAR 2D 
 * Rango de 30mm a 80mm (Determinados por el sensor infrarrojo) 
@@ -24,7 +26,18 @@
 ## SONAR
 
 El sensor ultrasonido SRF04, es un sensor de distancias capaz de detectar objetos y calcular la distancia a la que se encuentra en un rango de 3 a 300 cm.   
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/ultrasonico%20SRF04.png)
 
 Funciona emitiendo impulsos de ultrasonidos que viajan a la velocidad del sonido hasta alcanzar un objeto, entonces el sonido es reflejado y captado de nuevo por el receptor de ultrasonidos. Lo que hace el controlador incorporado es emitir una ráfaga de impulsos ya continuación empieza a contar el tiempo que tarda en llegar el eco. Este tiempo se traduce en un pulso de eco de anchura proporcional a la distancia a la que se encuentra el objeto.
-
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/funcionamiento%20del%20sensor%20ultrasonico.png)
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/tabla%20con%20especificaciones%20del%20sensor%20SRF04.png)
 ## LINDAR
+
+El Sharp GP2D12 es un sensor medidor de distancias por infrarrojos que indica mediante una salida analógica la distancia medida. La tensión de salida varia de forma no lineal cuando se detecta un objeto en una distancia entre 10 y 80 cm. La salida esta disponible de forma continua y su valor es actualizado cada 32 ms.
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/Infrarrojo%20GP2D12.PNG)
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/tabla%20y%20grafica%20con%20especificaciones%20del%20infrarrojo%20GP2D12.png)
+
+### FUNCIONAMIENTO COMBINADO DEL SONAR Y LINDAR
+
+## PROTOCOLO DE COMUNICACIÓN 
