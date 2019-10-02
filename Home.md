@@ -26,18 +26,31 @@
 ## SONAR
 
 El sensor ultrasonido SRF04, es un sensor de distancias capaz de detectar objetos y calcular la distancia a la que se encuentra en un rango de 3 a 300 cm.   
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/ultrasonico%20SRF04.png)
 
-Funciona emitiendo impulsos de ultrasonidos que viajan a la velocidad del sonido hasta alcanzar un objeto, entonces el sonido es reflejado y captado de nuevo por el receptor de ultrasonidos. Lo que hace el controlador incorporado es emitir una ráfaga de impulsos ya continuación empieza a contar el tiempo que tarda en llegar el eco. Este tiempo se traduce en un pulso de eco de anchura proporcional a la distancia a la que se encuentra el objeto.
+El trigger activa al sensor generando un pulso corto de 10uS a la entrada del disparador para comenzar el rango. El SRF04 enviará una ráfaga de ultrasonido de 8 ciclos a 40 kHz y elevará su línea de eco alto. Luego escucha un eco, y tan pronto como detecta uno, baja la línea de eco nuevamente. Al cronometrar el pulso es posible calcule el rango en cm. Si no se detecta nada despues de los 18ms, el SRF04 bajara su línea de eco de todos modos después de unos 36mS. 
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/funcionamiento%20del%20sensor%20ultrasonico.png)
+
+El pulso de Echo es proporcional a la distancia, la anchura del pulso se mide en uS, y para obtener la distancia en cm, se debe dividir entre 58. La data que se obtiene del sensor ultrasonico, se debe almacenar en 9 bits, ya que el máximo es 300 que en binario es: 100101100. Y el mínimo es 3, que en binario seria 000000011.
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/tabla%20con%20especificaciones%20del%20sensor%20SRF04.png)
+
 ## LINDAR
 
 El Sharp GP2D12 es un sensor medidor de distancias por infrarrojos que indica mediante una salida analógica la distancia medida. La tensión de salida varia de forma no lineal cuando se detecta un objeto en una distancia entre 10 y 80 cm. La salida esta disponible de forma continua y su valor es actualizado cada 32 ms.
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/Infrarrojo%20GP2D12.PNG)
+
+Como se puede observar, la curva característica del sensor es exponencial, cuya formula se puede expresar como: d=aV^b, para determinar las contantes se parte del voltaje que se obtiene al medir un objeto a distintas distancias conocidas y se hace un sistema de ecuaciones. 
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/tabla%20y%20grafica%20con%20especificaciones%20del%20infrarrojo%20GP2D12.png)
 
-### FUNCIONAMIENTO COMBINADO DEL SONAR Y LINDAR
+El valor máximo de voltaje que se obtendrá de este sensor es de 2.25V y para poder representarlo se usará la máxima resolución del ADC, es decir, que se necesitaran 12 bits para enviar la data obtenida. 
 
 ## PROTOCOLO DE COMUNICACIÓN 
+Para el protocolo de comunicación usaremos el siguiente entramado:
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/entramado.PNG)
+
+El envío de la data sera por medio de bluetooth, cuyo ancho de banda sera de 500kbps
