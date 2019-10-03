@@ -66,6 +66,10 @@ Como se puede observar, la curva característica del sensor es exponencial, cuya
 El valor máximo de voltaje que se obtendrá de este sensor en la medida mínima de 10cm es de 2.25V y para poder representarlo se usará la máxima resolución del ADC, es decir, se necesitarán 12 bits para enviar la data obtenida. 
 
 
+## Fusión: SOLINDAR
+El proyecto consiste en realizar un sistema que acople los dispositivos explicados anteriormente que permita la realización de un mapa 2D con los datos obtenidos por los sensores a lo largo del giro del motor. A la vez se requiere la realización de una GUI que permita la visualización de dicho mapa, pero que también presente la opción de ver el mapa con el aporte de cada sensor por su cuenta, y guarde los datos del mismo, incluyendo la posición actual del sistema.
+
+
 ## PROTOCOLO DE COMUNICACIÓN 
 Para el protocolo de comunicación usaremos el siguiente entramado:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/entramado.PNG)
