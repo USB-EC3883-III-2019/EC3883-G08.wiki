@@ -1,0 +1,11 @@
+# Sonar
+El sensor SRF04 requiere de un pin a través del cual recibe un pulso de 10ms o más, uno por donde envía el tiempo equivalente a la respuesta, otro para la alimentación y el último para tierra. En el pin PTA1 del microcontrolador se envía constamente una señal PWM que se repite cada 15ms, de los cuales permanece en alto durante 20us, suficiente para activar el trigger del sensor. A través del pin PTC0 se recibe la señal generada por el sensor equivalente al tiempo que tarda el ultrasonido en ir y volver luego de reflejarse contra el objeto; para ello se ha colocado el componente capture que se encarga de medir el tiempo en que la señal en el pin correspondiente permanece en nivel bajo. Este componente se ha configurado para que el máximo evento sea de 4 segundos, por lo que cada bit indica 1 'tick' equivalente a 61us, así que la cantidad recibida por este pin multiplicada por 61 y dividida entre 58 (requerimiento del sensor) ofrece la distancia en cm.
+Luego de determinar empíricamente que el rango máximo necesita 7 bits para expresar el tiempo, se han destinado los bits [6:0] del byte 2 para enviar directamente el tiempo medido por el sonar, mientras que el cálculo para la distancia se realiza en el software de procesamiento.
+
+# Lidar
+El sharp gp2d12 solamente necesita de la alimentación, de la tierra y de un pin convertidor analógico-digital que reciba la señal medida por el sensor (en voltios), para lo cual se ha destinado al pin PTE1. La salida de este sensor no es lineal, sino más bien una función potencial, por lo cual ha sido necesario calibrar el mismo de manera experimental. A través de Excel se realizó una curva de tendencia con valores obtenidos por el sensor para las distintas distancias conocidas en las cuales se colocó el objeto a encontrar.
+
+(IMagen)
+
+# Fusión (SOLINDAR)
+Para determinar un valor obtenido mediante la fusión de ambos sensores se ha utilizado la función de varianza entre dos medidas, para lo cual fue necesario calcular la varianza aproximada de cada sensor a través de las curvas de caracterización de los sensores. 
