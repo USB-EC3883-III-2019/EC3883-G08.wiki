@@ -5,7 +5,6 @@ Luego de determinar empíricamente que el rango máximo necesita 7 bits para exp
 # Lidar
 El sharp gp2d12 solamente necesita de la alimentación, de la tierra y de un pin convertidor analógico-digital que reciba la señal medida por el sensor (en voltios), para lo cual se ha destinado al pin PTE1. La salida de este sensor no es lineal, sino más bien una función potencial, por lo cual ha sido necesario calibrar el mismo de manera experimental. A través de Excel se realizó una curva de tendencia con valores obtenidos por el sensor para las distintas distancias conocidas en las cuales se colocó el objeto a encontrar.
 
-(IMagen)
-
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/curva%20de%20lidar.jpeg)
 # Fusión (SOLINDAR)
 Para determinar un valor obtenido mediante la fusión de ambos sensores se ha utilizado la función de varianza entre dos medidas, para lo cual fue necesario calcular la varianza aproximada de cada sensor a través de las curvas de caracterización de los sensores. 
