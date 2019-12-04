@@ -1,0 +1,1 @@
+El filtro se implemento en codewarrior, y consistio en el promedio de cuatro muestras para cada sensor
