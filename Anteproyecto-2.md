@@ -8,5 +8,7 @@ Modo “Esclavo”: Primeramente recibe el mensaje, lo desencapsula y elimina de
 
 # Trama: 
 El protocolo del mensaje a enviar consiste de 4 bytes estructurados de la siguiente manera:
-(imagen)
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G08/blob/master/docs/tramaP2.PNG)
+
 El mensaje M a enviar consiste máximo en 8 bits, mientras que Z1, Z2, Z3 y Z4 son las zonas por las cuales se enviará el mensaje, por ende, el mensaje no puede pasar por más de 5 torres. Es importante destacar que las zonas son distintas para cada torres como se puede observar en el diagrama, ya que un mensaje que envía una torres por su zona 1, puede ser recibido por la zona 2 de otra torre, y así sucesivamente, por lo que la emisión del mensaje se debe hacer conociendo las zonas de cada torre por la que circulará el mensaje. 
